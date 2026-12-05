@@ -1,0 +1,4 @@
+CREATE TABLE users(id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, sys_name TEXT, is_public INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL);
+CREATE TABLE members(user_id TEXT NOT NULL, id TEXT NOT NULL, hidden INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL, PRIMARY KEY(user_id,id));
+CREATE TABLE sessions(token TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE INDEX sessions_user ON sessions(user_id);
